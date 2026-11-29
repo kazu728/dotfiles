@@ -52,4 +52,4 @@ Codex CLI では `cua_repl` のブラウザ操作が `The browser access host is
 ## 制約
 
 - サイトへのアクセス承認が拒否されたら、別の手段で同じ結果を得ようとせず、拒否されたことを報告する。
-- この手順で Chrome を検出できないときだけ Computer Use（`cua.getApp("Google Chrome")`）に切り替え、切り替える前に一言告げる。
+- この手順で Chrome を検出・操作できない場合でも、Computer Use（`cua_repl`・`cua.getApp("Google Chrome")`）には切り替えず、状況を報告する。
