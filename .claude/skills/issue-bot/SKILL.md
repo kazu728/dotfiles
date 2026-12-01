@@ -7,21 +7,7 @@ description: GitHub の issue に `ready for AI` ラベルを付けると実装�
 
 issue bot は、リポジトリごとに1つ作る cloud scheduled task である。そのリポジトリの issue に `ready for AI` ラベルが付くと起動し、issue の作業を実装して PR を作る。タスクに付けるリポジトリは、トリガーを付けるリポジトリだけにする。タスクに付けたリポジトリは実行のたびにすべて clone され、実行中の GitHub の操作（読み取り、push、コメント）がそのすべてに届くため。
 
-操作には `RemoteTrigger` ツールを使う。タスクとトリガーの API は Claude Code の中でしか認証できないので、スクリプトにはしない。
-
-## 共通の設定
-
-| 項目 | 値 |
-|---|---|
-| タスクの名前 | `issue bot: <owner>/<repo>` |
-| プロンプト | この skill の [prompt.md](prompt.md) の全文 |
-| モデル | `claude-opus-5-5` |
-| Cloud 環境 | 既存の issue bot と同じ `environment_id`。issue bot がまだ無ければユーザーに聞く |
-| コネクタ | なし（`clear_mcp_connections: true`） |
-| `allowed_tools` | `Bash`、`Read`、`Write`、`Edit`、`Glob`、`Grep`、`Skill` |
-| ラベル | `ready for AI` |
-
-既存の issue bot は、`RemoteTrigger` の `list` で、名前が `issue bot: ` で始まるタスクを探す。
+操作には `RemoteTrigger` ツールを使う。既存の issue bot は、`list` で、名前が `issue bot: ` で始まるタスクを探す。
 
 ## リポジトリに足す
 
@@ -30,10 +16,10 @@ issue bot は、リポジトリごとに1つ作る cloud scheduled task であ�
 3. ラベルを作る。
 
    ```sh
-   gh label create "ready for AI" -R <owner>/<repo> --description "issue bot が実装する" --color 5319e7 --force
+   gh label create "ready for AI" -R <owner>/<repo> --description "issue bot が実装する" --force
    ```
 
-4. `create` でタスクを作る。`cron_expression` と `run_once_at` は付けない。付けなければ、トリガーでしか起動しないタスクになる。`<uuid>` には新しい小文字の UUID を入れる。
+4. `create` でタスクを作る。`cron_expression` と `run_once_at` は付けない。`<environment_id>` には既存の issue bot と同じ値を入れ、issue bot がまだ無ければユーザーに聞く。`<uuid>` には新しい小文字の UUID を入れ、`content` には [prompt.md](prompt.md) の全文を入れる。
 
    ```json
    {
@@ -65,7 +51,7 @@ issue bot は、リポジトリごとに1つ作る cloud scheduled task であ�
 
 ## 作業先のリポジトリを足す
 
-issue に書く作業場所が別のリポジトリになるときは、そのリポジトリもタスクに付ける。`get` で今の `sources` を読み、足した一覧を、下の「プロンプトを更新する」と同じ形の `update` で送る。付けたリポジトリには、その issue bot の実行がすべて届くようになる。
+issue に書く作業場所が別のリポジトリになるときは、そのリポジトリもタスクに付ける。`get` で今の `sources` を読み、足した一覧を、下の「プロンプトを更新する」と同じ形の `update` で送る。
 
 ## プロンプトを更新する
 
