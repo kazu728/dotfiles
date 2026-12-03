@@ -16,9 +16,9 @@ vim.api.nvim_create_autocmd("FileType", {
         return
       end
 
-      -- Quitting mdpx closes the pane instead of leaving a bare shell behind
+      -- Quitting pagecat closes the pane instead of leaving a bare shell behind
       local preview = vim.json.decode(split.stdout).result.pane.pane_id
-      local command = ("mdpx %s; exit"):format(vim.fn.shellescape(vim.api.nvim_buf_get_name(args.buf)))
+      local command = ("pagecat %s; exit"):format(vim.fn.shellescape(vim.api.nvim_buf_get_name(args.buf)))
       vim.system({ "herdr", "pane", "run", preview, command })
     end, { buffer = args.buf, desc = "Preview markdown in a herdr pane" })
   end,

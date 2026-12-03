@@ -25,7 +25,7 @@
         }
         {
           on = "M";
-          run = "shell --block -- mdpx %h";
+          run = "shell --block -- pagecat %h";
         }
       ];
     };

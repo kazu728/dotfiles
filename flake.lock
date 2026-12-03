@@ -184,26 +184,6 @@
         "type": "github"
       }
     },
-    "mdpx": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795265442,
-        "narHash": "sha256-l5y498E/jJNRVBOvlW51oNpC2irx7AiQqHiIb8AFYpw=",
-        "owner": "kazu728",
-        "repo": "mdpx",
-        "rev": "3aa90d8fc96ad6400949aae132ca5cf2f827f6ee",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kazu728",
-        "repo": "mdpx",
-        "type": "github"
-      }
-    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
@@ -269,6 +249,26 @@
         "type": "github"
       }
     },
+    "pagecat": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796299017,
+        "narHash": "sha256-PByE2lU6k98RdZTOqOAEdH/NOen8O0y1NQmOLZHMX5A=",
+        "owner": "kazu728",
+        "repo": "pagecat",
+        "rev": "169f2486639179699b15cd6d16fdea3ec6b7b8d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kazu728",
+        "repo": "pagecat",
+        "type": "github"
+      }
+    },
     "reauthfi": {
       "inputs": {
         "nixpkgs": [
@@ -296,9 +296,9 @@
         "herdr": "herdr",
         "home-manager": "home-manager",
         "hunk": "hunk",
-        "mdpx": "mdpx",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
+        "pagecat": "pagecat",
         "reauthfi": "reauthfi"
       }
     },

@@ -1,4 +1,4 @@
-{ pkgs, mdpx, ... }:
+{ pkgs, pagecat, ... }:
 
 {
   imports = [
@@ -6,7 +6,7 @@
     ./ssh.nix
   ];
 
-  home.packages = [ mdpx.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  home.packages = [ pagecat.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
   xdg.configFile."ghostty/config".source = ../../config/ghostty/config;
   xdg.configFile."karabiner".source = ../../config/karabiner;

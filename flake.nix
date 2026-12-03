@@ -20,8 +20,8 @@
       url = "github:herdrdev/herdr/v0.9.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mdpx = {
-      url = "github:kazu728/mdpx";
+    pagecat = {
+      url = "github:kazu728/pagecat";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cmdtap.url = "github:kazu728/cmdtap/v0.0.1";
@@ -39,8 +39,8 @@
       herdr,
       home-manager,
       hunk,
-      mdpx,
       nix-homebrew,
+      pagecat,
       reauthfi,
       nixpkgs,
       ...
@@ -101,7 +101,7 @@
                 hunk.homeManagerModules.default
                 reauthfi.homeManagerModules.default
               ];
-              extraSpecialArgs = { inherit herdr mdpx; };
+              extraSpecialArgs = { inherit herdr pagecat; };
               users.kazuki.imports = [
                 ./nix/shared/home.nix
                 ./nix/host/home.nix
