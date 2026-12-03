@@ -168,7 +168,6 @@
       "google-chrome"
       "google-chrome@canary"
       "google-drive"
-      "karabiner-elements"
       "keycastr"
       "orbstack"
       "rectangle"
