@@ -24,6 +24,7 @@
       url = "github:kazu728/mdpx";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    cmdtap.url = "github:kazu728/cmdtap/v0.0.1";
     darwin = {
       url = "github:lnl7/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -33,6 +34,7 @@
   outputs =
     {
       self,
+      cmdtap,
       darwin,
       herdr,
       home-manager,
@@ -95,6 +97,7 @@
               useUserPackages = true;
               backupFileExtension = "backup";
               sharedModules = [
+                cmdtap.homeManagerModules.default
                 hunk.homeManagerModules.default
                 reauthfi.homeManagerModules.default
               ];

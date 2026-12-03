@@ -12,4 +12,5 @@
   xdg.configFile."karabiner".source = ../../config/karabiner;
 
   programs.reauthfi.enable = true;
+  services.cmdtap.enable = true;
 }
