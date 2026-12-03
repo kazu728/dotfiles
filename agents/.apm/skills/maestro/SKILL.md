@@ -1,6 +1,6 @@
 ---
-name: reception
-description: このセッションを受付にし、頼まれた作業を別のセッションに渡す。ユーザーが $reception または reception skill の使用を明示したときだけ使う。この skill 自体への質問・編集依頼には自動適用しない。
+name: maestro
+description: このセッションを受付にし、頼まれた作業を別のセッションに渡す。ユーザーが $maestro または maestro skill の使用を明示したときだけ使う。この skill 自体への質問・編集依頼には自動適用しない。
 disable-model-invocation: true
 ---
 
