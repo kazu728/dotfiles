@@ -19,6 +19,7 @@
       highlight = "fg=#666666";
     };
     syntaxHighlighting.enable = true;
+    setOptions = [ "INTERACTIVE_COMMENTS" ];
 
     shellAliases = {
       rm = "rm -i";
