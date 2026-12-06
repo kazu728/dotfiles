@@ -20,8 +20,8 @@ in
     sessionPath = [ "${homeDirectory}/.local/bin" ];
 
     file = {
-      "AGENTS.md".source = ../../AGENTS.md;
-      ".codex/AGENTS.md".source = ../../AGENTS.md;
+      "AGENTS.md".source = ../../agents/INSTRUCTIONS.md;
+      ".codex/AGENTS.md".source = ../../agents/INSTRUCTIONS.md;
       ".claude/statusline.sh".source = ../../scripts/claude-statusline.sh;
       ".gemini/antigravity-cli/statusline.sh".source = ../../scripts/antigravity-statusline.sh;
 

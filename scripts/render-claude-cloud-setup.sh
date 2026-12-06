@@ -3,16 +3,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-sources=(AGENTS.md agents)
-
-if [ -n "$(git status --porcelain -- "${sources[@]}")" ]; then
-  echo "AGENTS.md or agents/ has uncommitted changes; commit and push them first" >&2
+if [ -n "$(git status --porcelain -- agents)" ]; then
+  echo "agents/ has uncommitted changes; commit and push them first" >&2
   exit 1
 fi
 
-# Pinning the last commit that touched the sources changes the script whenever they change,
+# Pinning the last commit that touched agents/ changes the script whenever it changes,
 # which is what makes Claude Code on the web rebuild its cached environment snapshot.
-rev=$(git log -1 --format=%H -- "${sources[@]}")
+rev=$(git log -1 --format=%H -- agents)
 if ! git merge-base --is-ancestor "$rev" origin/main; then
   echo "$rev is not on origin/main; push it first" >&2
   exit 1
@@ -39,5 +37,5 @@ git -C "\$work/dotfiles" checkout -q FETCH_HEAD
 # APM 0.34.0 reports git as missing for every dependency when it runs from /.
 cd "\$work"
 "\$work/apm-linux-x86_64/apm" install --global "\$work/dotfiles/agents" --target claude
-cp "\$work/dotfiles/AGENTS.md" "\$HOME/.claude/CLAUDE.md"
+cp "\$work/dotfiles/agents/INSTRUCTIONS.md" "\$HOME/.claude/CLAUDE.md"
 SETUP
