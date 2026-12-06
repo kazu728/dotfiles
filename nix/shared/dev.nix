@@ -19,6 +19,21 @@
     zsh.initContent = builtins.readFile ../../config/zsh/dev.zsh;
 
     neovim = {
+      plugins = with pkgs.vimPlugins; [
+        nvim-lspconfig
+        (nvim-treesitter.withPlugins (
+          p: with p; [
+            c
+            elm
+            elixir
+            nix
+            python
+            rust
+            typescript
+          ]
+        ))
+      ];
+
       extraPackages = with pkgs; [
         clang-tools
         elmPackages.elm-language-server

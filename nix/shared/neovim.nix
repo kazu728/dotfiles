@@ -9,17 +9,6 @@
 
     plugins = with pkgs.vimPlugins; [
       fzf-lua
-      nvim-lspconfig
-      (nvim-treesitter.withPlugins (
-        p: with p; [
-          c
-          elm
-          elixir
-          nix
-          rust
-          typescript
-        ]
-      ))
       onedark-nvim
     ];
 
