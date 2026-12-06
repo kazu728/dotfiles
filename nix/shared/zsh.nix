@@ -34,6 +34,10 @@
       doco = "docker compose";
     };
 
-    initContent = builtins.readFile ../../config/zsh/.zshrc;
+    initContent = ''
+      '$'() {
+        "$@"
+      }
+    '';
   };
 }

@@ -64,7 +64,3 @@ gbd() {
   [[ -z "$target" ]] && return 0
   git branch -D -- "${(@f)target}"
 }
-
-'$'() {
-    "$@"
-}

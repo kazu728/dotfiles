@@ -53,4 +53,6 @@ _:
       };
     };
   };
+
+  programs.zsh.initContent = builtins.readFile ../../config/zsh/git.zsh;
 }
