@@ -1,8 +1,3 @@
-rex.bind("shift+enter", "pane.send_key", { key = "ctrl+j" })
-
-rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
-rex.bind("cmd+b", "client.sidebar.toggle")
-
 local function focused_cwd()
   local p = rex.block.call("com.superlogical.terminal", "process", {})
   if p.foreground and p.foreground.cwd then
@@ -39,15 +34,3 @@ for _, f in ipairs(floats) do
   })
   rex.bind("ctrl+b>alt+" .. f.key, f.name)
 end
-
-rex.action({
-  name = "hunk_review_background",
-  title = "hunk review (background)",
-  run = function()
-    rex.exec.start(
-      { "/bin/zsh", "-lc", "codex exec --approve-for-me -c sandbox_workspace_write.network_access=true '$hunk-review'" },
-      { cwd = focused_cwd(), detach = true }
-    )
-  end,
-})
-rex.bind("ctrl+b>alt+r", "hunk_review_background")
