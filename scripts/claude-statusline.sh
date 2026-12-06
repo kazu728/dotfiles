@@ -19,6 +19,7 @@ jq -r '
       else null end;
 
   [(.model.display_name // .model.id // "?"),
+   .effort.level,
    segment("5h"; "five_hour"),
    segment("7d"; "seven_day")]
   | map(select(. != null))
