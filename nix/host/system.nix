@@ -150,7 +150,6 @@
   nix-homebrew = {
     enable = true;
     user = config.system.primaryUser;
-    autoMigrate = true;
   };
 
   homebrew = {

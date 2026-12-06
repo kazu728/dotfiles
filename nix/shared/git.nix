@@ -13,12 +13,10 @@ _:
       branch = {
         sort = "-committerdate";
       };
-      color.ui = true;
       core = {
         editor = "nvim --clean";
         ignorecase = false;
       };
-      diff.compactionHeuristic = true;
       fetch = {
         prune = true;
         prunetags = true;
