@@ -11,24 +11,23 @@ description: ブラウザを操作するとき、ほかのブラウザ操作よ�
 
 Chrome の操作はブラウザ担当に任せる。依頼は「codex-chrome のブラウザ担当として実行」で始め、対象ページやタブ、作業の目的、操作上の制約を渡す。
 
-ブラウザ担当は、Herdr のペインで Codex として起動する。
+ブラウザ担当は、Rex のペインで Codex として起動する。状態は `rex block call -b "$block" program_status` の `.records[].state` で読む。
 
-1. 同じタブにペインを作る。
-
-   ```sh
-   test "${HERDR_ENV:-}" = 1 && herdr pane split --current --direction right --cwd "$PWD" --no-focus
-   ```
-
-2. 返った `.result.pane.pane_id` のペインでブラウザ担当を起動し、依頼する。
+1. 同じタブにペインを作り、ブラウザ担当を起動する。返った `.block_ids[0]` を `$block` として控える。
 
    ```sh
-   herdr agent start "$agent_name" --kind codex --pane "$pane_id" -- \
-     -m gpt-6.1-terra -c 'model_reasoning_effort="xhigh"'
-   herdr agent prompt "$agent_name" "$request"
+   test -n "${REX_BLOCK:-}" && rex split -b "$REX_BLOCK" --split=right --focus=false -c "$PWD" --json -- \
+     codex -m gpt-6.1-terra -c 'model_reasoning_effort="xhigh"'
    ```
 
-3. 完了は Codex のログで判定する。`herdr agent get "$agent_name"` の `.result.agent.agent_session.value` が ID で、`~/.codex/sessions` の `rollout-*<ID>.jsonl` に `task_complete` が出たら完了、その `last_agent_message` が報告になる。
-4. 報告を受け取ったら `herdr pane close "$pane_id"` でペインを閉じる。承認や質問で止まった場合はペインを残し、ユーザーに状況を伝える。
+2. 状態が `idle` になるのを30秒まで待ち、依頼を bracketed paste で送る（囲まないと Enter が改行として入る）。`blocked` のままなら、`rex capture -b "$block" --trim | tail -n 30` で画面を確かめ、答えずにユーザーに伝える。
+
+   ```sh
+   rex send -b "$block" $'\e[200~'"$request"$'\e[201~' && rex send-key -b "$block" enter
+   ```
+
+3. 状態が `done` になったら完了。報告は Codex のログから読む。`rex block call -b "$block" process` の `.foreground.pid` を `lsof -p` で調べると `~/.codex/sessions` の `rollout-*.jsonl` が見つかり、最後の `task_complete` の `last_agent_message` が報告になる。
+4. 報告を受け取ったら `rex block close "$block"` でペインを閉じる。`blocked`（承認や質問）で止まった場合はペインを残し、ユーザーに状況を伝える。
 
 1 のコマンドが失敗したら、Codex は[ブラウザ担当の手順](#ブラウザ担当の手順)を行い、Claude Code は Claude in Chrome を使い、Antigravity は `/browser` の実行をユーザーに案内する。
 
