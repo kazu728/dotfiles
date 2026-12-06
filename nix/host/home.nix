@@ -12,6 +12,13 @@
   xdg.configFile."rex/init.lua".source = ../../config/rex/init.lua;
 
   programs = {
+    yazi.keymap.mgr.prepend_keymap = [
+      {
+        on = "M";
+        run = "shell --block -- pagecat %h";
+      }
+    ];
+
     zsh.initContent = builtins.readFile ../../config/zsh/rex.zsh;
 
     reauthfi.enable = true;

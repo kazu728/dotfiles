@@ -23,10 +23,6 @@
           on = "T";
           run = "plugin toggle-pane max-preview";
         }
-        {
-          on = "M";
-          run = "shell --block -- pagecat %h";
-        }
       ];
     };
   };
