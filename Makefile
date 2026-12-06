@@ -2,6 +2,8 @@ APM_HOME := $(HOME)/.apm
 APM_GENERATED := $(APM_HOME)/apm.yml $(APM_HOME)/apm.lock.yaml $(APM_HOME)/apm_modules
 SKILL_DIRS := $(HOME)/.agents/skills $(HOME)/.claude/skills
 NIX := /nix/var/nix/profiles/default/bin/nix
+# Rex.app is installed by hand on the host only, and its CLI is on PATH only inside Rex.
+REX := /Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex
 
 .PHONY: init
 init:
@@ -44,3 +46,4 @@ check:
 skills:
 	rm -rf $(SKILL_DIRS) $(APM_GENERATED)
 	apm install --global "$(CURDIR)/agents" --target agent-skills,claude
+	test ! -x "$(REX)" || "$(REX)" --autostart=false skill setup
