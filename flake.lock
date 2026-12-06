@@ -47,7 +47,9 @@
     },
     "cmdtap": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1796298057,
@@ -182,17 +184,17 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794554816,
-        "narHash": "sha256-PqJ89Z/qwQa2fB2C0j/GjiviARAtBzVPDUxnbIY6EPA=",
-        "owner": "NixOS",
+        "lastModified": 1796133121,
+        "narHash": "sha256-fz3ZKwtKouSA9xPvswnX8+bLeVMIzQpvDT2iR3qVouM=",
+        "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "e126e9e73c335158ff8279ac14d5f4afec153716",
+        "rev": "4c6e46aa2dcee9c1f71ce79f6ebd7e54f87d0c6f",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
+        "owner": "nixos",
+        "ref": "release-26.05",
         "repo": "nixpkgs",
-        "rev": "e126e9e73c335158ff8279ac14d5f4afec153716",
         "type": "github"
       }
     },
@@ -208,22 +210,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1796133121,
-        "narHash": "sha256-fz3ZKwtKouSA9xPvswnX8+bLeVMIzQpvDT2iR3qVouM=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "4c6e46aa2dcee9c1f71ce79f6ebd7e54f87d0c6f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "release-26.05",
-        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -274,7 +260,7 @@
         "home-manager": "home-manager",
         "hunk": "hunk",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "pagecat": "pagecat",
         "reauthfi": "reauthfi"
       }
