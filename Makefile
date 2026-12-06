@@ -24,7 +24,8 @@ endif
 vm-create:
 	test -n "$(NAME)" || { echo "Usage: make vm-create NAME=<machine>"; exit 1; }
 	orb create --isolated --isolate-network ubuntu:noble $(NAME)
-	set -o pipefail; infocmp -x xterm-ghostty | orb -m $(NAME) tic -x -
+# Only shells inside Ghostty have TERMINFO pointing at its terminfo, so read it from the app.
+	set -o pipefail; infocmp -A /Applications/Ghostty.app/Contents/Resources/terminfo -x xterm-ghostty | orb -m $(NAME) tic -x -
 	orb -m $(NAME) bash -c "$$(cat $(CURDIR)/scripts/vm-bootstrap.sh)" vm-bootstrap "$$(git branch --show-current)"
 
 .PHONY: agents
