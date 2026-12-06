@@ -8,17 +8,7 @@ fi
 
 repo_root=$(git rev-parse --show-toplevel)
 
-skill_file=""
-for candidate in \
-  "$repo_root/.claude/skills/aicommit/SKILL.md" \
-  "$HOME/.claude/skills/aicommit/SKILL.md"; do
-  if [ -f "$candidate" ]; then
-    skill_file=$candidate
-    break
-  fi
-done
-
-if [ -z "$skill_file" ]; then
+if [ ! -f "$repo_root/.claude/skills/aicommit/SKILL.md" ] && [ ! -f "$HOME/.claude/skills/aicommit/SKILL.md" ]; then
   echo "aicommit skill not found. Run 'make skills' in dotfiles." >&2
   exit 1
 fi
@@ -43,7 +33,7 @@ before_head=$(git rev-parse --verify --quiet HEAD || true)
     --no-session-persistence \
     --model haiku \
     --effort low \
-    --dangerously-skip-permissions \
+    --permission-mode auto \
     "$prompt"
 )
 
