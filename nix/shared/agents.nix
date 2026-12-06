@@ -32,9 +32,5 @@ in
     };
   };
 
-  programs = {
-    gh.enable = true;
-
-    zsh.initContent = builtins.readFile ../../config/zsh/agents.zsh;
-  };
+  programs.gh.enable = true;
 }
