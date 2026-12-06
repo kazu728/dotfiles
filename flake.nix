@@ -16,10 +16,6 @@
       url = "github:kazu728/reauthfi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    herdr = {
-      url = "github:herdrdev/herdr/v0.9.5";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     pagecat = {
       url = "github:kazu728/pagecat";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +32,6 @@
       self,
       cmdtap,
       darwin,
-      herdr,
       home-manager,
       hunk,
       nix-homebrew,
@@ -101,7 +96,7 @@
                 hunk.homeManagerModules.default
                 reauthfi.homeManagerModules.default
               ];
-              extraSpecialArgs = { inherit herdr pagecat; };
+              extraSpecialArgs = { inherit pagecat; };
               users.kazuki.imports = [
                 ./nix/shared/home.nix
                 ./nix/host/home.nix
@@ -120,7 +115,6 @@
             ./nix/shared/home.nix
             ./nix/vm/home.nix
           ];
-          extraSpecialArgs = { inherit herdr; };
         }
       );
     };

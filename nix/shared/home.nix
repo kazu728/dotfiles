@@ -8,7 +8,6 @@
     ./git.nix
     ./neovim.nix
     ./yazi.nix
-    ./herdr.nix
   ];
 
   home = {

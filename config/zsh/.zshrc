@@ -1,7 +1,3 @@
-if [[ $HERDR_ENV == 1 && $TERM == xterm-256color ]]; then
-  export TERM=xterm-ghostty
-fi
-
 _git_fzf_guard() {
   command -v fzf >/dev/null 2>&1 || return 1
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1

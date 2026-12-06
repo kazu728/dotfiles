@@ -20,9 +20,6 @@ dependencies:
     - git: modem-dev/hunk
       path: packages/hunk/skills/hunk-review
       ref: 7991d3034af1d2116e9c77db31265e409a73bd9f
-    - git: ogulcancelik/herdr
-      path: skills/herdr
-      ref: 7b116c05bfda646af39d2524c54e70c751f57ee8
     - git: https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d
       ref: 8f2d57610a73efc97d743c9b0b0ecb1002e09fa4
     - git: phuryn/pm-skills

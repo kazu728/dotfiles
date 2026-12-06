@@ -3942,24 +3942,6 @@ dependencies:
     .agents/skills/hunk-review/SKILL.md: sha256:fcb0e25875a419176b139763161f76ac00c93b156c9336ba50b00d3c3663bc3e
     .claude/skills/hunk-review/SKILL.md: sha256:fcb0e25875a419176b139763161f76ac00c93b156c9336ba50b00d3c3663bc3e
   content_hash: sha256:45ab66c42e9586bc6b43a66a04a812c1520a1328a279c9f88660ca525c52f47a
-- repo_url: ogulcancelik/herdr
-  name: herdr
-  host: github.com
-  resolved_commit: 7b116c05bfda646af39d2524c54e70c751f57ee8
-  resolved_ref: 7b116c05bfda646af39d2524c54e70c751f57ee8
-  version: unknown
-  virtual_path: skills/herdr
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/herdr
-  - .agents/skills/herdr/SKILL.md
-  - .claude/skills/herdr
-  - .claude/skills/herdr/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/herdr/SKILL.md: sha256:b16ba0d9a22adbaf259d2022cd323801f8e51d530c94cb0cd23a69069292506b
-    .claude/skills/herdr/SKILL.md: sha256:b16ba0d9a22adbaf259d2022cd323801f8e51d530c94cb0cd23a69069292506b
-  content_hash: sha256:66715d76e5947497431ec0db32f2693b9c916ad799c3f32b99e6174b4b9c607f
 - repo_url: phuryn/pm-skills
   name: pm-execution
   host: github.com
@@ -4930,15 +4912,6 @@ deployments:
   content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
 - kind: project-relative
   target: agent-skills
-  value: .agents/skills/herdr
-  runtime: null
-  scope: project
-  owners:
-  - ogulcancelik/herdr/skills/herdr
-  active_owner: ogulcancelik/herdr/skills/herdr
-  content_hash: null
-- kind: project-relative
-  target: agent-skills
   value: .agents/skills/herdr-worktree
   runtime: null
   scope: project
@@ -4955,15 +4928,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:0f82ef0321f6a385fe2d5294b2ef2164f50bf28a95ac7278fb3ccb88a7a37516
-- kind: project-relative
-  target: agent-skills
-  value: .agents/skills/herdr/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - ogulcancelik/herdr/skills/herdr
-  active_owner: ogulcancelik/herdr/skills/herdr
-  content_hash: sha256:b16ba0d9a22adbaf259d2022cd323801f8e51d530c94cb0cd23a69069292506b
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/how
@@ -13291,15 +13255,6 @@ deployments:
   content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
 - kind: project-relative
   target: claude
-  value: .claude/skills/herdr
-  runtime: null
-  scope: project
-  owners:
-  - ogulcancelik/herdr/skills/herdr
-  active_owner: ogulcancelik/herdr/skills/herdr
-  content_hash: null
-- kind: project-relative
-  target: claude
   value: .claude/skills/herdr-worktree
   runtime: null
   scope: project
@@ -13316,15 +13271,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:0f82ef0321f6a385fe2d5294b2ef2164f50bf28a95ac7278fb3ccb88a7a37516
-- kind: project-relative
-  target: claude
-  value: .claude/skills/herdr/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - ogulcancelik/herdr/skills/herdr
-  active_owner: ogulcancelik/herdr/skills/herdr
-  content_hash: sha256:b16ba0d9a22adbaf259d2022cd323801f8e51d530c94cb0cd23a69069292506b
 - kind: project-relative
   target: claude
   value: .claude/skills/how
