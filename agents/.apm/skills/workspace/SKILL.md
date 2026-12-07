@@ -65,8 +65,16 @@ tab のラベルは `rex window new <ブランチ>` か `rex new --window <ブ�
    ```
 
    15秒以内に `working` にならなければ、画面を確かめて伝え、送り直さない。
-5. 開始を確かめたら、`program_status` が `done` か `blocked` になるまでをバックグラウンドで見張る。バックグラウンドの終了通知を受け取れない環境では見張らず、そのことを次の手順で伝える。通知が来たら画面を読み、終わったのか、判断待ちなのかをユーザーに伝える。
+5. 開始を確かめたら、`program_status` が `done` か `blocked` になるまでをバックグラウンドで見張る。バックグラウンドの終了通知を受け取れない環境では見張らず、そのことを次の手順で伝える。通知が来たら画面を読み、終わったのか、判断待ちなのかをユーザーに伝える。`done` で、渡した作業の PR がマージ済みなら、続けて[マージ後の片付け](#マージ後の片付け)を行う。
 6. 新しく起動したか、すでにいた担当に渡したかと、session と tab のラベルを伝える。すでに作業中だった担当に渡したら、そのことも伝える。
+
+## マージ後の片付け
+
+1. `git -C <repo> fetch origin` のあと、`gh pr view <ブランチ> -R <owner>/<name> --json state,headRefOid,baseRefName` で PR を読む。`state` が `MERGED` のときだけ続ける。
+2. 担当の worktree を[点検](#点検)する。担当のエージェントは `done` なので、その tab を使用中とはみなさない。
+3. 消しても困らなければ、[片付け](#片付け)の手順2で tab を閉じ、worktree を消す。困るなら残し、理由を伝える。
+4. worktree を消せたら、`git -C <repo> branch -u origin/<基準ブランチ> <ブランチ>` で upstream を付け替えてから、`git -C <repo> branch -d <ブランチ>` で手元のブランチを消す。拒否されたら（squash merge など）、`-D` や `--force` に切り替えず、`git -C <repo> branch --unset-upstream <ブランチ>` で付け替えを外してブランチを残し、伝える。
+5. リモートのブランチは消さない。GitHub のリポジトリ設定「Automatically delete head branches」で、マージ時に消える前提にする。
 
 ## 担当のエージェントを探す
 
@@ -91,5 +99,5 @@ tab のラベルは `rex window new <ブランチ>` か `rex new --window <ブ�
 ## 片付け
 
 1. 点検で、未保存の作業も必要なファイルも失わず、稼働中の作業も止めないと確かめた対象だけを片付ける。判断できない対象は理由を添えて残す。
-2. tab があれば `rex window close -s <session> <tab の window ID>` で閉じてから、`git -C <repo> worktree remove <path>` で消す。session とブランチは削除しない。
+2. tab があれば `rex window close -s <session> <tab の window ID>` で閉じてから、`git -C <repo> worktree remove <path>` で消す。session は削除しない。ブランチは、[マージ後の片付け](#マージ後の片付け)のときだけ消す。
 3. 削除を拒否されたら `--force` を付けず、理由を調べて点検からやり直す。
