@@ -73,7 +73,7 @@ tab のラベルは `rex window new <ブランチ>` か `rex new --window <ブ�
 1. `git -C <repo> fetch origin` のあと、`gh pr view <ブランチ> -R <owner>/<name> --json state,headRefOid,baseRefName` で PR を読む。`state` が `MERGED` のときだけ続ける。
 2. 担当の worktree を[点検](#点検)する。担当のエージェントは `done` なので、その tab を使用中とはみなさない。
 3. 消しても困らなければ、[片付け](#片付け)の手順2で tab を閉じ、worktree を消す。困るなら残し、理由を伝える。
-4. worktree を消せたら、`git -C <repo> branch -u origin/<基準ブランチ> <ブランチ>` で upstream を付け替えてから、`git -C <repo> branch -d <ブランチ>` で手元のブランチを消す。拒否されたら（squash merge など）、`-D` や `--force` に切り替えず、`git -C <repo> branch --unset-upstream <ブランチ>` で付け替えを外してブランチを残し、伝える。
+4. worktree を消せたら、`git -C <repo> branch -u origin/<基準ブランチ> <ブランチ>` で upstream を付け替えてから、`git -C <repo> branch -d <ブランチ>` で手元のブランチを消す。拒否されたら（squash merge など）、手順1で `MERGED` を確かめた PR の `headRefOid` と `git -C <repo> rev-parse <ブランチ>` が一致することを確かめてから、`git -C <repo> branch -D <ブランチ>` で消す。一致しないときと、`-D` の実行を確認で拒否されたときは、`git -C <repo> branch --unset-upstream <ブランチ>` で付け替えを外してブランチを残し、伝える。`update-ref -d` などほかの手段では消さない。
 5. リモートのブランチは消さない。GitHub のリポジトリ設定「Automatically delete head branches」で、マージ時に消える前提にする。
 
 ## 担当のエージェントを探す
