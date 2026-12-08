@@ -6,6 +6,8 @@
     tlaplus
   ];
 
+  home.sessionVariables.NPM_CONFIG_MIN_RELEASE_AGE = "7";
+
   programs = {
     gh.extensions = [ (pkgs.callPackage ../packages/gh-actions-lock.nix { }) ];
 
