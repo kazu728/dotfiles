@@ -15,10 +15,11 @@ init:
 	sudo $(NIX) --extra-experimental-features "nix-command flakes" run --inputs-from . darwin#darwin-rebuild -- switch --flake .#host
 	PATH=/etc/profiles/per-user/$(USER)/bin:$$PATH $(MAKE) agents skills
 
-.PHONY: switch
-switch:
+.PHONY: build
+build:
 ifeq ($(shell uname -s),Darwin)
 	sudo darwin-rebuild switch --flake .#host
+	test ! -x "$(REX)" || scripts/rex-reload.sh "$(REX)"
 else
 	nix --extra-experimental-features "nix-command flakes" run --inputs-from . home-manager -- switch --flake .
 endif

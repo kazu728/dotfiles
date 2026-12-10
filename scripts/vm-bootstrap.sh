@@ -29,6 +29,6 @@ if [ -n "$branch" ]; then
   git switch "$branch"
 fi
 git pull --ff-only
-make switch
+make build
 
 sudo chsh -s /usr/bin/zsh "$USER"
