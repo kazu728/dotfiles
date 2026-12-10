@@ -240,11 +240,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1783770560,
-        "narHash": "sha256-hxW6GzA9DeSDgEzjzTvHCfNitZSy1NldqYHpCZH/L/E=",
+        "lastModified": 1796904704,
+        "narHash": "sha256-ag0H8DHD79/o3qqB0WKBPk1611yXI2JuFeUS1Ud1NKI=",
         "owner": "kazu728",
         "repo": "reauthfi",
-        "rev": "1c65d388d67666fcb3064d4f8344881c45a00429",
+        "rev": "84fe5e53d7f9022c5c4994e91f31e7b50df3b3e2",
         "type": "github"
       },
       "original": {
