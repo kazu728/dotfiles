@@ -1,0 +1,32 @@
+#!/bin/sh
+
+stamp() {
+  tr '\n' '\0' | xargs -0 stat -f '%m%t%N' 2>/dev/null
+}
+
+# Dot directories are skipped for speed. A document Claude Code writes in one is
+# still listed, because its transcript names it.
+changed_under() {
+  root=$(git -C "$1" rev-parse --show-toplevel 2>/dev/null) || return 0
+  find "$root" -mindepth 1 \( -name '.?*' -o -name node_modules \) -prune -o \
+    -type f \( -name '*.md' -o -name '*.html' -o -name '*.svg' \) \
+    -mtime -7 -print 2>/dev/null | stamp
+}
+
+written_by() {
+  session=$HOME/.claude/sessions/$1.json
+  [ -f "$session" ] || return 0
+  id=$(sed -n 's/.*"sessionId": *"\([^"]*\)".*/\1/p' "$session")
+  find "$HOME"/.claude/projects/*/"$id".jsonl "$HOME"/.claude/projects/*/"$id" -name '*.jsonl' \
+    -exec grep -a -h -o -E '"name":"(Write|Edit)","input":\{"file_path":"[^"]+\.(md|html|svg)"' {} + 2>/dev/null |
+    sed -e 's/.*"file_path":"//' -e 's/"$//' | stamp
+}
+
+for arg; do
+  case $arg in
+    *[!0-9]*) changed_under "$arg" ;;
+    *) written_by "$arg" ;;
+  esac
+done |
+  grep -v -F "$HOME/.claude/" |
+  sort -rn | head -n 1 | cut -f 2-

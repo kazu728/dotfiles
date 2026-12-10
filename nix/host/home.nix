@@ -10,8 +10,11 @@
 
   home.sessionVariables.NPM_CONFIG_IGNORE_SCRIPTS = "true";
 
-  xdg.configFile."ghostty/config".source = ../../config/ghostty/config;
-  xdg.configFile."rex/init.lua".source = ../../config/rex/init.lua;
+  xdg.configFile = {
+    "ghostty/config".source = ../../config/ghostty/config;
+    "rex/init.lua".source = ../../config/rex/init.lua;
+    "rex/agent-docs".source = ../../config/rex/agent-docs;
+  };
 
   programs = {
     yazi.keymap.mgr.prepend_keymap = [
