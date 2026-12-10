@@ -8161,7 +8161,7 @@ deployments:
   content_hash: sha256:d05c001ea9d71ccf6aca975e0530a2a85545192b1eec9e06cc6d1339156c0f87
 - kind: project-relative
   target: agent-skills
-  value: .agents/skills/prune-review
+  value: .agents/skills/prune
   runtime: null
   scope: project
   owners:
@@ -8170,13 +8170,13 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: agent-skills
-  value: .agents/skills/prune-review/SKILL.md
+  value: .agents/skills/prune/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f58ead017fc6a5d5e868f12d27d5da69828ef9e58156c2bf8ccf6f5376b751bd
+  content_hash: sha256:4505f45b4659db7f7a242afc5771f01dba9f4d13492c4dd7cdd2ef176495dd84
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/recall
@@ -16558,7 +16558,7 @@ deployments:
   content_hash: sha256:d05c001ea9d71ccf6aca975e0530a2a85545192b1eec9e06cc6d1339156c0f87
 - kind: project-relative
   target: claude
-  value: .claude/skills/prune-review
+  value: .claude/skills/prune
   runtime: null
   scope: project
   owners:
@@ -16567,13 +16567,13 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/prune-review/SKILL.md
+  value: .claude/skills/prune/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f58ead017fc6a5d5e868f12d27d5da69828ef9e58156c2bf8ccf6f5376b751bd
+  content_hash: sha256:4505f45b4659db7f7a242afc5771f01dba9f4d13492c4dd7cdd2ef176495dd84
 - kind: project-relative
   target: claude
   value: .claude/skills/recall
@@ -20904,8 +20904,8 @@ local_deployed_files:
 - .agents/skills/japanese-ui-ux/references/ux-writing.md
 - .agents/skills/maestro
 - .agents/skills/maestro/SKILL.md
-- .agents/skills/prune-review
-- .agents/skills/prune-review/SKILL.md
+- .agents/skills/prune
+- .agents/skills/prune/SKILL.md
 - .agents/skills/refine
 - .agents/skills/refine/SKILL.md
 - .agents/skills/sync-cloud-instructions
@@ -20930,8 +20930,8 @@ local_deployed_files:
 - .claude/skills/japanese-ui-ux/references/ux-writing.md
 - .claude/skills/maestro
 - .claude/skills/maestro/SKILL.md
-- .claude/skills/prune-review
-- .claude/skills/prune-review/SKILL.md
+- .claude/skills/prune
+- .claude/skills/prune/SKILL.md
 - .claude/skills/refine
 - .claude/skills/refine/SKILL.md
 - .claude/skills/sync-cloud-instructions
@@ -20950,7 +20950,7 @@ local_deployed_file_hashes:
   .agents/skills/japanese-ui-ux/references/ui-patterns.md: sha256:39d2d9e15212aa9ab4d897718439e71368fa61c7c1adaf945cde965b9f8e59ee
   .agents/skills/japanese-ui-ux/references/ux-writing.md: sha256:2545e56300a7241af09aa1036af2ea75219155610b884423f4109729f0556bd7
   .agents/skills/maestro/SKILL.md: sha256:ee37fd48c70354027dcc00f1a6883f3aa5e53addfbe3612472a6af49abb8781d
-  .agents/skills/prune-review/SKILL.md: sha256:f58ead017fc6a5d5e868f12d27d5da69828ef9e58156c2bf8ccf6f5376b751bd
+  .agents/skills/prune/SKILL.md: sha256:4505f45b4659db7f7a242afc5771f01dba9f4d13492c4dd7cdd2ef176495dd84
   .agents/skills/refine/SKILL.md: sha256:37d261bc174a9fd08039427c714b4c0c9e215715df0b162746029e9ba230e057
   .agents/skills/sync-cloud-instructions/SKILL.md: sha256:5262bf5ae4af05a3fca3ebe7eae958c7aa326fe57b28f7aa8cebb307d877399a
   .agents/skills/workspace/SKILL.md: sha256:c82b6fbc1613da10c819843cec3add74dfd120882d8ec18470540eae0db7e42c
@@ -20965,7 +20965,7 @@ local_deployed_file_hashes:
   .claude/skills/japanese-ui-ux/references/ui-patterns.md: sha256:39d2d9e15212aa9ab4d897718439e71368fa61c7c1adaf945cde965b9f8e59ee
   .claude/skills/japanese-ui-ux/references/ux-writing.md: sha256:2545e56300a7241af09aa1036af2ea75219155610b884423f4109729f0556bd7
   .claude/skills/maestro/SKILL.md: sha256:ee37fd48c70354027dcc00f1a6883f3aa5e53addfbe3612472a6af49abb8781d
-  .claude/skills/prune-review/SKILL.md: sha256:f58ead017fc6a5d5e868f12d27d5da69828ef9e58156c2bf8ccf6f5376b751bd
+  .claude/skills/prune/SKILL.md: sha256:4505f45b4659db7f7a242afc5771f01dba9f4d13492c4dd7cdd2ef176495dd84
   .claude/skills/refine/SKILL.md: sha256:37d261bc174a9fd08039427c714b4c0c9e215715df0b162746029e9ba230e057
   .claude/skills/sync-cloud-instructions/SKILL.md: sha256:5262bf5ae4af05a3fca3ebe7eae958c7aa326fe57b28f7aa8cebb307d877399a
   .claude/skills/workspace/SKILL.md: sha256:c82b6fbc1613da10c819843cec3add74dfd120882d8ec18470540eae0db7e42c
