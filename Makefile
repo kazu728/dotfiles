@@ -3,8 +3,7 @@ APM_GENERATED := $(APM_HOME)/apm.yml $(APM_HOME)/apm.lock.yaml $(APM_HOME)/apm_m
 SKILL_DIRS := $(HOME)/.agents/skills $(HOME)/.claude/skills
 NIX := /nix/var/nix/profiles/default/bin/nix
 ifeq ($(shell uname -s),Darwin)
-# Rex.app is installed by hand, and its CLI is on PATH only inside Rex.
-REX := /Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex
+REX := /opt/homebrew/bin/rex
 else
 REX := $(HOME)/.local/bin/rex
 endif

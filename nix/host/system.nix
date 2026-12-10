@@ -207,6 +207,7 @@
       "keycastr"
       "orbstack"
       "rectangle"
+      "rex-app"
       "secretive"
       "slack"
       "spotify"
