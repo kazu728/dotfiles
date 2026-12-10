@@ -1,21 +1,16 @@
-_git_fzf_guard() {
-  command -v fzf >/dev/null 2>&1 || return 1
-  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1
-}
-
 gbs() {
-  _git_fzf_guard || return 1
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1
   local branch
   branch=$(git for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads |
-    fzf --prompt='switch> ' --height 40% --reverse \
+    fzf --prompt='switch> ' --height 40% \
       --preview 'git log --oneline --decorate -n 20 --color=always {}')
   [[ -n "$branch" ]] && git switch "$branch"
 }
 
 gbd() {
-  _git_fzf_guard || return 1
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 1
   local current target bind action pos branch
-  local -a branches list positions fzf_opts
+  local -a branches positions fzf_opts
   local -A merged_set
   current=$(git branch --show-current)
 
@@ -33,7 +28,6 @@ gbd() {
     return 0
   fi
 
-  list=("${branches[@]}")
   local i=1
   for branch in "${branches[@]}"; do
     [[ -n ${merged_set[$branch]} ]] && positions+=("$i")
@@ -51,7 +45,6 @@ gbd() {
     --multi
     --prompt='delete!> '
     --height 40%
-    --reverse
     --sync
     --bind 'space:toggle,ctrl-space:toggle'
     --preview 'git log --color=always --date=short --pretty=format:"%C(auto)%ad %h %d %s" -n 10 {}'
@@ -59,7 +52,7 @@ gbd() {
   if [[ -n "$bind" ]]; then
     fzf_opts+=(--bind "$bind")
   fi
-  target=$(printf '%s\n' "${list[@]}" | fzf "${fzf_opts[@]}")
+  target=$(printf '%s\n' "${branches[@]}" | fzf "${fzf_opts[@]}")
 
   [[ -z "$target" ]] && return 0
   git branch -D -- "${(@f)target}"
